@@ -1,8 +1,11 @@
+
+
 package com.example.addon;
 
 import com.example.addon.commands.CommandExample;
 import com.example.addon.hud.HudExample;
 import com.example.addon.modules.ModuleExample;
+import com.example.addon.modules.ChunkBeam;
 import com.mojang.logging.LogUtils;
 import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
@@ -15,20 +18,17 @@ import org.slf4j.Logger;
 
 public class AddonTemplate extends MeteorAddon {
     public static final Logger LOG = LogUtils.getLogger();
-    public static final Category CATEGORY = new Category("Example");
-    public static final HudGroup HUD_GROUP = new HudGroup("Example");
+    public static final Category CATEGORY = new Category("Chunk Beam");
+    public static final HudGroup HUD_GROUP = new HudGroup("Chunk Beam");
 
     @Override
     public void onInitialize() {
-        LOG.info("Initializing Meteor Addon Template");
+        LOG.info("Initializing Chunk Beam Addon");
 
-        // Modules
         Modules.get().add(new ModuleExample());
+        Modules.get().add(new ChunkBeam());
 
-        // Commands
         Commands.add(new CommandExample());
-
-        // HUD
         Hud.get().register(HudExample.INFO);
     }
 
@@ -44,6 +44,6 @@ public class AddonTemplate extends MeteorAddon {
 
     @Override
     public GithubRepo getRepo() {
-        return new GithubRepo("MeteorDevelopment", "meteor-addon-template");
+        return new GithubRepo("Estimo14", "ChunkBeamAddon-1.21.11");
     }
 }
